@@ -1,9 +1,11 @@
-# odin-rps-console-game
-A simple console-based rock-paper-scissors simulator
+# odin-rps-console-game; webpage version (see repo history for console game version)
+A simple webpage-based rock-paper-scissors simulator
 
-Takes in a user turn, ensuring a valid option is selected, and randomly generates a computer turn.
-Compares the resulting strings according to the standard rules of Rock Paper Scissors.
-Each win earns the player a point, with lossess granting the computer a point.
-The game continues until five total points are scored, and a winner is declared with final scores displayed.
+Provides user three options for rock, paper, or scissors, then randoml generates a computer turn.
+Compares the player and computer choices according to the standard rules of Rock Paper Scissors.
+Each win earns the player a point, with losses granting the computer a point.
+The game continues until either the player or computer scores 5 points, and a winner is declared. Scores are then reset for the next game with a full record of past games displayed on the page.
+
+Also contains legacy code from the main branch (console game) allowing the use of alerts to play a single game to a TOTAL of five points (rather than until one player hits five).
 
 The main flaw is the code is non-extensible - new rules for larger rps-style games must be hardcoded.

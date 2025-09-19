@@ -1,73 +1,54 @@
 let gameLength = 5;
-playGame();
 
-function playGame() {
+// Track game scores
+let humanScore = 0;
+let computerScore = 0;
 
-    // Track game scores
-    let humanScore = 0;
-    let computerScore = 0;
+const roundResults = document.querySelector("#round-results");
+
+const scoreDisplay = document.querySelector("#scores");
+
+playGameWebsite();
+
+function playGameWebsite() {
+    const rockBtn = document.querySelector("#rock");
+    const paperBtn = document.querySelector("#paper");
+    const scissorsBtn = document.querySelector("#scissors");
+
+    rockBtn.addEventListener('click', () => buttonRound("rock"));
+    paperBtn.addEventListener('click', () => buttonRound("paper"));
+    scissorsBtn.addEventListener('click', () => buttonRound("scissors"));
+}
+
+function buttonRound(humanChoice){ 
+    evaluateRound(humanChoice, getComputerChoice()); 
+    if (humanScore >= 5 || computerScore >= 5) { 
+        finalOutcome();
+        humanScore = 0;
+        computerScore = 0;
+    }
+}
+
+function playGameConsole() {
 
     // Play for five rounds
     for (let i = 0; i < gameLength; i++) { playRound(); }
 
-    // Tell user final outcome of the game
-    if ( humanScore > computerScore ) {console.log(`You won the game! Scores: ${humanScore} - ${computerScore}`)}
-    else                              {console.log(`You lost the game! Scores: ${humanScore} - ${computerScore}`)}
+    finalOutcome();
     
     // Play a single round of rock-paper-scissors
     function playRound() {
+        let roundEnded = false;
 
         // Continue until there's a round winner
-        while (true) {
+        while (!roundEnded) {
 
             // Get the player and computer's choices of rock, paper, or scissors.
             let humanChoice = getHumanChoice();
             let computerChoice = getComputerChoice();
 
-            switch(humanChoice) {
+            roundEnded = evaluateRound(humanChoice, computerChoice);
 
-                // Handle ties
-                case computerChoice:
-                    console.log("Tie! Play again!");
-                    break; // breaks out of switch case, but not function - continues current round
-
-                // Human selects rock
-                case "rock":
-                    if (computerChoice == "scissors") {             // Wins against scissors
-                        console.log("You win! Rock beats scissors");
-                        humanScore += 1;
-                    } else {                                         // Loses against paper
-                        console.log("You lose! Paper beats rock");
-                        computerScore += 1;
-                    }
-                    return; // Round ends regardless of win or loss
-
-                    // Human selects paper
-                case "paper":
-                    if (computerChoice == "rock") {             // Wins against rock
-                        console.log("You win! Paper beats rock");
-                        humanScore += 1;
-                    } else {                                         // Loses against scissors
-                        console.log("You lose! Scissors beats paper");
-                        computerScore += 1;
-                    }
-                    return; // Round ends regardless of win or loss
-
-                // Human selects scissors
-                case "scissors":
-                    if (computerChoice == "paper") {             // Wins against paper
-                        console.log("You win! Scissors beats paper");
-                        humanScore += 1;
-                    } else {                                         // Loses against rock
-                        console.log("You lose! Rock beats scissors");
-                        computerScore += 1;
-                    }
-                    return; // Round ends regardless of win or loss
-
-                default:
-                    console.log("ERROR: INVALID EVENT IN playRound()");
-
-            }
         }
 
     }
@@ -110,4 +91,73 @@ function getHumanChoice() {
         }
     }
 
+}
+
+function evaluateRound(humanChoice, computerChoice) {
+    switch(humanChoice) {
+
+        // Handle ties
+        case computerChoice:
+            displayInfo("Tie! Play again!");
+            return false; // breaks out of switch case, but not function - continues current round
+
+        // Human selects rock
+        case "rock":
+            if (computerChoice == "scissors") {             // Wins against scissors
+                displayInfo("You win! Rock beats scissors");
+                humanScore += 1;
+                updateScores();
+            } else {                                         // Loses against paper
+                displayInfo("You lose! Paper beats rock");
+                computerScore += 1;
+                updateScores();
+            }
+            return true; // Round ends regardless of win or loss
+
+        // Human selects paper
+        case "paper":
+            if (computerChoice == "rock") {             // Wins against rock
+                displayInfo("You win! Paper beats rock");
+                humanScore += 1;
+                updateScores();
+            } else {                                         // Loses against scissors
+                displayInfo("You lose! Scissors beats paper");
+                computerScore += 1;
+                updateScores();
+            }
+            return true; // Round ends regardless of win or loss
+
+        // Human selects scissors
+        case "scissors":
+            if (computerChoice == "paper") {             // Wins against paper
+                displayInfo("You win! Scissors beats paper");
+                humanScore += 1;
+                updateScores();
+            } else {                                         // Loses against rock
+                displayInfo("You lose! Rock beats scissors");
+                computerScore += 1;
+                updateScores();
+            }
+            return true; // Round ends regardless of win or loss
+
+        default:
+            displayInfo("ERROR: INVALID EVENT IN evaluateRound()")
+
+    }
+}
+
+function updateScores() {
+    scoreDisplay.textContent = `You: ${humanScore} - Computer: ${computerScore}`;
+}
+
+function displayInfo(info){
+    const infoItem = document.createElement("span");
+    infoItem.textContent = info;
+    roundResults.appendChild(infoItem);
+}
+
+function finalOutcome(){
+    // Tell user final outcome of the game
+    if ( humanScore > computerScore ) {displayInfo(`You won the game! Scores: ${humanScore} - ${computerScore}`)}
+    else                              {displayInfo(`You lost the game! Scores: ${humanScore} - ${computerScore}`)}
 }
